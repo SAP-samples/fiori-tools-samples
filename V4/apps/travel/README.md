@@ -7,7 +7,7 @@
 |**Generation Platform**<br>Visual Studio Code|
 |**Template Used**<br>List Report Page for OData V4|
 |**Service Type**<br>OData URL|
-|**Service URL**<br>https://sap-ux-mock-services-v4-lrop.cfapps.us10.hana.ondemand.com/sap/opu/odata4/dmo/sb_travel_mdsk_o4/srvd/dmo/sd_travel_mdsk/0001/|
+|**Service URL**<br>http://localhost:8080/sap/opu/odata4/dmo/sb_travel_mdsk_o4/srvd/dmo/sd_travel_mdsk/0001/|
 |**Module Name**<br>travel|
 |**Application Title**<br>Travel App|
 |**Namespace**<br>|
