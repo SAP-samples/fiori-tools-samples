@@ -18,6 +18,7 @@ builder:
         target:
           url: https://my-system-id.abap.e10aws.hanavlab.ondemand.com
           authenticationType: reentranceTicket # SAML support for vscode
+          destination: sap-ux-mock-services-v4
         app:
           name: TRAVELAPP
           description: Travel App
