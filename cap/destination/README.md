@@ -19,11 +19,11 @@
 
 In this example, the endpoint is:
 
-`https://28bdb0fbtrial-dev-managedappcapproject-srv.cfapps.us10-001.hana.ondemand.com`
+`https://<subdomain>-dev-managedappcapproject-srv.cfapps.us10-001.hana.ondemand.com`
 
 [![Alt text](Step2b.png "Catalog of Services")](Step2b.png)
 
-When you select any of the exposed services, for example, `https://28bdb0fbtrial-dev-managedappcapproject-srv.cfapps.us10-001.hana.ondemand.com/odata/v4/catalog`, you receive an `HTTP 401 unauthorized error` because you have not passed the appropriate headers to the application. Otherwise, your application is exposed to the internet with no security.
+When you select any of the exposed services, for example, `https://<subdomain>-dev-managedappcapproject-srv.cfapps.us10-001.hana.ondemand.com/odata/v4/catalog`, you receive an `HTTP 401 unauthorized error` because you have not passed the appropriate headers to the application. Otherwise, your application is exposed to the internet with no security.
 
 [![Alt text](Step2c.png "401 Error")](Step2c.png)
 
@@ -48,9 +48,9 @@ In the service key, you need the following properties:
 Example:
 
 ```text
-sb-managedappcapproject!t299668
-xGRgYPoAXbMv2gqRIDontThinkSooZ7uY=
-https://28bdb0fbtrial.authentication.us10.hana.ondemand.com
+<client-id>
+<client-secret>
+https://<subdomain>.authentication.us10.hana.ondemand.com
 ```
 
 6. Create a new destination in your SAP BTP account, navigate to the `Connectivity` service, and click `Destinations`.
@@ -60,10 +60,10 @@ https://28bdb0fbtrial.authentication.us10.hana.ondemand.com
 ```json
 Name: capdestination
 Description: CAP Project Destination
-URL: from step 2 i.e. https://28bdb0fbtrial-dev-managedappcapproject-srv.cfapps.us10-001.hana.ondemand.com
-Client ID: from step 5 i.e. sb-managedappcapproject!t299668
-Client Secret: from step 5 i.e. xGRgYPoAXbMv2gqRIDontThinkSooZ7uY=
-Token Service URL: from step 5 i.e. https://28bdb0fbtrial.authentication.us10.hana.ondemand.com/oauth/token
+URL: from step 2 i.e. https://<subdomain>-dev-managedappcapproject-srv.cfapps.us10-001.hana.ondemand.com
+Client ID: from step 5 i.e. <client-id>
+Client Secret: from step 5 i.e. <client-secret>
+Token Service URL: from step 5 i.e. https://<subdomain>.authentication.us10.hana.ondemand.com/oauth/token
 Token Service user: same as client ID
 Token Service password: same as client secret
 HTML5.Timeout: 60000
