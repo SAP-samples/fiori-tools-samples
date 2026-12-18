@@ -40,7 +40,7 @@ server:
         ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
         backend:
           - path: /sap
-            url: https://sap-ux-mock-services-v4-lrop.cfapps.us10.hana.ondemand.com
+            url: http://localhost:8080
             destination: sap-ux-mock-services-v4
     - name: sap-fe-mockserver
       beforeMiddleware: csp

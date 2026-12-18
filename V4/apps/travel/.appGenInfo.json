@@ -4,7 +4,7 @@
     "generatorPlatform": "Visual Studio Code",
     "serviceType": "OData URL",
     "metadataFilename": "",
-    "serviceUrl": "https://sap-ux-mock-services-v4-lrop.cfapps.us10.hana.ondemand.com/sap/opu/odata4/dmo/sb_travel_mdsk_o4/srvd/dmo/sd_travel_mdsk/0001/",
+    "serviceUrl": "http://localhost:8080/sap/opu/odata4/dmo/sb_travel_mdsk_o4/srvd/dmo/sd_travel_mdsk/0001/",
     "appName": "travel",
     "appTitle": "Travel App",
     "appDescription": "An SAP Fiori application.",
