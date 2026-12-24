@@ -16,7 +16,7 @@ builder:
       afterTask: generateCachebusterInfo
       configuration:
         target:
-          url: https://my-system-id.abap.e10aws.hanavlab.ondemand.com
+          url: <application-url>
           authenticationType: reentranceTicket # SAML support for vscode
           destination: sap-ux-mock-services-v4
         app:

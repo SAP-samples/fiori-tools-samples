@@ -3,7 +3,7 @@
   "destination": {
     "Name": "sap-ux-mock-services-v4",
     "Type": "HTTP",
-    "URL": "https://my-mock-service.cfapps.us10.hana.ondemand.com",
+    "URL": "<application-url>",
     "Authentication": "NoAuthentication",
     "ProxyType": "Internet",
     "HTML5.DynamicDestination": "true",

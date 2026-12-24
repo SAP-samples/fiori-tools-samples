@@ -80,25 +80,7 @@ This directory contains automated workflows for the fiori-tools-samples reposito
 
 **Configuration:** `.github/lychee.toml`
 
-### 5. Markdown Link Check (Backup)
-**File:** `markdown-link-check.yml`
-
-**Purpose:** Alternative link checker focused specifically on markdown files.
-
-**When it runs:**
-- On pull requests to `main` or `km-updates` branches (when markdown files change)
-- Weekly on Mondays at 9:00 AM UTC (scheduled scan)
-- Manually via workflow dispatch
-
-**Features:**
-- Uses [markdown-link-check](https://github.com/tcort/markdown-link-check)
-- Checks only modified files on PRs
-- Weekly full repository scan
-- Custom retry logic for rate-limited endpoints
-
-**Configuration:** `.github/markdown-link-check-config.json`
-
-### 6. CodeQL Security Scan
+### 5. CodeQL Security Scan
 **File:** `codeql.yml`
 
 **Purpose:** Automated security scanning to detect vulnerabilities and code quality issues in JavaScript code.
@@ -126,13 +108,6 @@ Advanced configuration for the Lychee link checker:
 - Configures user-agent headers
 - Caches results for 24 hours
 
-### markdown-link-check-config.json
-Configuration for markdown-link-check:
-- Ignore patterns for placeholder URLs
-- Custom headers for SAP and NPM domains
-- Retry configuration for rate-limited sites
-- Accepted HTTP status codes
-
 ## Known Exclusions
 
 The workflows exclude the following URLs and files from validation:
@@ -142,7 +117,6 @@ The workflows exclude the following URLs and files from validation:
 - **Placeholder URLs:** `*.dest`, `my-internal-host`, `<destination-name>`
 - **Schema URLs:** Any URL containing `/schema/*.json` or `/schema/*.yaml` (used for IDE validation, not meant to be accessed via HTTP)
 - **$schema references:** Any URL containing `$schema` (JSON/YAML schema definitions)
-- **Internal registries:** `https://int.repositories.cloud.sap` (requires authentication)
 - **NPM package tarballs:** Direct .tgz download links in package-lock.json
 
 ### Excluded Files
@@ -164,18 +138,6 @@ cargo install lychee  # Using Rust
 lychee --config .github/lychee.toml '**/*.md'
 ```
 
-### Test Locally (markdown-link-check)
-```bash
-# Install markdown-link-check
-npm install -g markdown-link-check
-
-# Check a single file
-markdown-link-check README.md -c .github/markdown-link-check-config.json
-
-# Check all markdown files
-find . -name "*.md" -not -path "*/node_modules/*" -exec markdown-link-check {} -c .github/markdown-link-check-config.json \;
-```
-
 ### Test on GitHub
 1. Create a test branch
 2. Add or modify a markdown file with a broken link
@@ -187,7 +149,7 @@ find . -name "*.md" -not -path "*/node_modules/*" -exec markdown-link-check {} -
 ### False Positives
 If a valid URL is being flagged as broken:
 1. Check if it requires authentication or has regional restrictions
-2. Add it to the exclusion list in `lychee.toml` or `markdown-link-check-config.json`
+2. Add it to the exclusion list in `lychee.toml`
 3. Verify the site isn't temporarily down
 
 ### Rate Limiting
@@ -212,5 +174,4 @@ If the workflow cannot comment on PRs:
 ## Additional Resources
 
 - [Lychee Documentation](https://github.com/lycheeverse/lychee)
-- [markdown-link-check Documentation](https://github.com/tcort/markdown-link-check)
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
