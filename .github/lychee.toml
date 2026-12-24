@@ -39,9 +39,6 @@ exclude = [
     ".*/schema/.*\\.yaml",
     ".*\\$schema.*",
 
-    # Internal SAP registry (not publicly accessible)
-    "https://int.repositories.cloud.sap",
-
     # NPM registry URLs in package-lock.json
     "https://registry.npmjs.org/.*/.*\\.tgz"
 ]

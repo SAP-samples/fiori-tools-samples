@@ -6,6 +6,7 @@ default-*.json
 .cdsrc-private.json
 gen/
 node_modules/
+package-lock.json
 target/
 .vscode
 
